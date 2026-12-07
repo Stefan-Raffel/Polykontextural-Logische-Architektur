@@ -99,6 +99,7 @@ roots = [
   "Reformulation.Proemial.VergroeberungMass",
   "Reformulation.Proemial.VergroeberungMassII",
   "Reformulation.Proemial.StufenZusammenfassung",
+  "Reformulation.Proemial.Randtafel",
   "Reformulation.Diagnostics.HeteroreferenzProbe",
 ]
 
