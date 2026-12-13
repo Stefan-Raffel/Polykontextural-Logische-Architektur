@@ -194,15 +194,15 @@ am selben Tag mit dem Nachtrag Gleichungstheorie). Seit dem 7. Dezember 2026 `Pr
 `TournamentSplitThree` und `Kenogram.Basic`; einundsiebzig Wachen. Ebenso `Proemial/RandtafelCarrierBruecke.lean`, konsumiert
 `Randtafel` und `ProemialCarrier`; dreißig Wachen. Seit dem 8. Dezember 2026 `Proemial/RandtafelAblauf.lean`, konsumiert
 `RandtafelCarrierBruecke`; neunzehn Wachen. Seit dem 9. Dezember 2026 `Proemial/RandtafelSprung.lean`, konsumiert
-`RandtafelAblauf`; vierundfünfzig Wachen.)
+`RandtafelAblauf`; vierundfünfzig Wachen, seit dem 13. Dezember 2026 mit Teil C (Spiegelfestigkeit) vierundsechzig.)
 
 *Gruen heisst:* die Sonden uebersetzen gegen den aktuellen Aggregatstand, und ihre
-Axiom-Wachen halten — **878** am 9. Dezember 2026 (nach `RandtafelSprung`) (Route: `#guard_msgs.*in #print axioms` je
+Axiom-Wachen halten — **888** am 13. Dezember 2026 (nach `RandtafelSprung` Teil C) (Route: `#guard_msgs.*in #print axioms` je
 Modul des Targets): A1DescentProbe 4, A3CoarseningProbe 3, AsymmetricDiscontexturalTransition 2,
 AsymmetricDiscontexturality 7, AsymmetricDiscontexturalityProbeRegister 2, CartesianProbe 0,
 GegenlaeufigkeitProbe 3, K3CouplingProbe 3, K4DiscontexturalityProbe 9, LawvereVorSonde 5,
 NahtFormSondierung 7, ProemialInversionProbe 4, ReflexionsrestProbe 2, SubstantiellesKSondierung 5,
-TowerAsymmetryProbe 4, KenogramForkProbe 17, NegationReversalProbe 11, GegenidentitaetProbe 41, SpiegelfesteAnordnungen 29, AkkretivitaetsBruecke 37, SpurProbe 15, ReflexionskreisProbe 16, VKaehrProbe 20, UebergangMitInhaltProbe 17, ErzeugteKetteProbe 66, OrdnungAusUmtauschProbe 23, VollzugDurchlaufProbe 6, VerlustDanebenKuenftigProbe 17, SymmetrieGabelungProbe 42, RichtungProgrammProbe 28, FaserTauschProbe 20, LaeuterKlassen 14, KenogrammNegationswoerter 20, KreisEinbettung 17, EmanationsZaehlung 24, DrehsinnUmkehrProbe 5, BrunnProbe 9, VergroeberungMass 78, VergroeberungMassII 15, StufenZusammenfassung 48, Randtafel 71, RandtafelCarrierBruecke 30, RandtafelAblauf 19, RandtafelSprung 54, HeteroreferenzProbe 9. (Bis Weg A, 9. Oktober,
+TowerAsymmetryProbe 4, KenogramForkProbe 17, NegationReversalProbe 11, GegenidentitaetProbe 41, SpiegelfesteAnordnungen 29, AkkretivitaetsBruecke 37, SpurProbe 15, ReflexionskreisProbe 16, VKaehrProbe 20, UebergangMitInhaltProbe 17, ErzeugteKetteProbe 66, OrdnungAusUmtauschProbe 23, VollzugDurchlaufProbe 6, VerlustDanebenKuenftigProbe 17, SymmetrieGabelungProbe 42, RichtungProgrammProbe 28, FaserTauschProbe 20, LaeuterKlassen 14, KenogrammNegationswoerter 20, KreisEinbettung 17, EmanationsZaehlung 24, DrehsinnUmkehrProbe 5, BrunnProbe 9, VergroeberungMass 78, VergroeberungMassII 15, StufenZusammenfassung 48, Randtafel 71, RandtafelCarrierBruecke 30, RandtafelAblauf 19, RandtafelSprung 64, HeteroreferenzProbe 9. (Bis Weg A, 9. Oktober,
 standen hier „13"; die Zahl war seit dem Wachen-Zug B veraltet.)
 
 *Gruen heisst nicht:* dass sie setzungsfrei sind — `AsymmetricDiscontexturalTransition`

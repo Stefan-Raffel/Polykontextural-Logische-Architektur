@@ -58,6 +58,10 @@ wird punktweise entschieden und über `Equiv.ext` gehoben (`perm_eq_iff`).
   (u = 1:  `akt4` lässt das Element stehen, am Du steht dann ω d und nicht u) — gemessen als Gegenprobe beim Bau.
 * `keine_paarung_bei_fuenf` in eigener Form:  vier Werte schöpfen Fin 5 nie aus (kein `Paarung` über `Fin n`).
 
+**Teil C (Nachtrag 13.12.2026, Spec des Mathematikers 16:29).**  Spiegelfestigkeit:  keine Tafel mit offenem Ich oder
+offenem Es ist ihr eigenes Spiegelbild;  spiegelfest mit genau einer offenen Kontextur sind genau die Eintrittstafeln,
+eigentlich davon zwei.  Zehn Sätze, alle `[propext, Quot.sound]`.  Marken und Vorbehalt im Kopf von Teil C.
+
 Kein `sorry`, kein `axiom`, kein `native_decide`, kein `: True`-Feld.
 -/
 
@@ -624,6 +628,81 @@ theorem erreichbar_ohne_widerstand :
   · exact fun h => absurd (r4_du_ich _ h).1 (by decide)
   · exact fun h => absurd (r4_du_ich _ h).1 (by decide)
 
+/-! ## Teil C — Spiegelfestigkeit:  die Festpunkte der Spiegelung liegen am offenen Du
+
+Nachtrag vom 13.12.2026, nach der Spec des Mathematikers von 16:29.  **Anlass, nicht Beleg:**  Cognition and Volition
+S. 17, „Being suspended in this unresolvable duality …".  Die Sätze sind Mathematik über Tafeln.
+
+* Dass `verteilung 0` „Erkennen" und `verteilung 2` „Wollen" heißt, ist ZUORDNUNG (Faden Rev12 Fassung 14,
+  „Die Haltungen").
+* Das Modell sieht beide Haltungen von außen:  `spiegel` ist eine Abbildung, die hier hingeschrieben wird.  Über
+  „unauflösbar" im starken Sinn der Quelle sagen die Sätze darum nichts, ebenso nichts über Universum, Preis oder
+  Bewusstsein.
+* `eintritt_spiegelfest` (C6) folgt fast aus der Setzung E2 (Ich := ω e).  Der Gehalt liegt in
+  `spiegelfest_gdw_eintritt` (C5) und `spiegelfest_eigentlich` (C8).
+
+Beweisform:  die Gleichheit von Tafeln wird mit `tafel_eq_iff` auf ihre drei Werte gebracht und dann entschieden. -/
+
+/-- **C1.**  Die Spiegelung ist eine Involution auf allen Tafeln. -/
+theorem spiegel_involutiv : ∀ θ : Tafel, spiegel (spiegel θ) = θ := by
+  simp only [tafel_eq_iff]; decide
+
+/-- **C2.**  Die Spiegelung tauscht `verteilung 0` (Ich offen) und `verteilung 2` (Es offen);  die zwei sind
+verschieden;  `verteilung 1` (Du offen) bleibt fest.  Die Benennung der ersten als Erkennen, der zweiten als Wollen
+ist ZUORDNUNG.  Die Tauschglieder folgen schon aus `omega_verteilung`;  neu sind `≠` und die Zusammenstellung. -/
+theorem haltungen_getauscht :
+    (spiegel (verteilung 0) = verteilung 2 ∧ spiegel (verteilung 2) = verteilung 0 ∧
+      verteilung 0 ≠ verteilung 2 ∧ spiegel (verteilung 1) = verteilung 1) ∧
+    (offenIn (verteilung 0) = ich ∧ offenIn (verteilung 2) = es ∧ offenIn (verteilung 1) = du) := by
+  simp only [tafel_eq_iff, ne_eq]; decide
+
+/-- **C3.**  Bleibt eine Tafel mit genau einer offenen Kontextur unter der Spiegelung fest, so ist die offene
+Kontextur das Du.  Keine Tafel mit offenem Ich oder offenem Es ist ihr eigenes Spiegelbild. -/
+theorem spiegelfest_nur_am_du : ∀ (θ : Tafel) (p : Ctx), OffenGenau θ p → spiegel θ = θ → p = du := by
+  simp only [tafel_eq_iff]; decide
+
+/-- **C4.**  `eintritt` hängt nicht von der Ausgangstafel ab:  er überschreibt alle drei Kontexturen. -/
+theorem eintritt_unabhaengig : ∀ (θ θ' : Tafel) (e : Fin 3), eintritt θ e = eintritt θ' e := by
+  simp only [tafel_eq_iff]; decide
+
+/-- **C5.**  Die spiegelfesten Tafeln mit genau einer offenen Kontextur sind genau die Eintrittstafeln (e, ω e, ⊥). -/
+theorem spiegelfest_gdw_eintritt :
+    ∀ θ : Tafel, ((∃ p, OffenGenau θ p) ∧ spiegel θ = θ) ↔ ∃ e : Fin 3, θ = eintritt θ e := by
+  simp only [tafel_eq_iff]; decide
+
+/-- **C6.**  Jede Eintrittstafel ist spiegelfest.  Folgt fast aus der Setzung E2 (Ich := ω e). -/
+theorem eintritt_spiegelfest : ∀ (θ : Tafel) (e : Fin 3), spiegel (eintritt θ e) = eintritt θ e := by
+  simp only [tafel_eq_iff]; decide
+
+/-- **C7.**  Keine der vier Tafeln (Es 0 oder 1, Ich offen, Du 0 oder 2) ist spiegelfest;  ihr Spiegelbild hat das Es
+offen. -/
+theorem erreichbare_nicht_spiegelfest : ∀ θ : Tafel, VierW θ → spiegel θ ≠ θ ∧ offenIn (spiegel θ) = es := by
+  simp only [tafel_eq_iff, ne_eq]; decide
+
+/-- **C7, Folgerung.**  Keine unter V1 erreichbare Tafel ist spiegelfest. -/
+theorem erreichbarV1_nicht_spiegelfest (θ : Tafel) (h : ErreichbarV1 θ) :
+    spiegel θ ≠ θ ∧ offenIn (spiegel θ) = es :=
+  erreichbare_nicht_spiegelfest θ (erreichbarV1_vierW h)
+
+/-- **C8.**  Eigentliche spiegelfeste Tafeln mit offenem Du – jeder Wert liegt in seiner Kontextur – gibt es genau zwei:
+`verteilung 1` = (1, 1, ⊥) und die Eintrittstafel zu 0, (0, 2, ⊥).  Die dritte Tafel aus C5, (2, 0, ⊥), trägt Werte
+außerhalb ihrer Kontexturen. -/
+theorem spiegelfest_eigentlich :
+    ∀ θ : Tafel, (OffenGenau θ du ∧ spiegel θ = θ ∧ ∀ q v, θ q = some v → Mem v q) ↔
+      (θ = verteilung 1 ∨ θ = eintritt θ 0) := by
+  simp only [tafel_eq_iff]; decide
+
+/-- **C9.**  Eine Stufe höher:  die Spiegelung tauscht die zwei Hebungen des Vorzugs am Du, sie sind verschieden, und
+fest bleiben die Paarung und ihre beiden Glieder.  Zusammenstellung aus A4, A8, A9. -/
+theorem spiegel4_tauscht_hebungen :
+    spiegel4 (hinauf d0) = hinauf d2 ∧ spiegel4 (hinauf d2) = hinauf d0 ∧ hinauf d0 ≠ hinauf d2 ∧
+      vergiss (spiegel4 (hinauf d0)) = vergiss (hinauf d0) ∧ smulK σ02 k02 = k02 ∧ smulK σ02 k13 = k13 := by
+  decide
+
+/-- Gegenprobe als Wache:  am offenen Du kommen Festpunkte wirklich vor. -/
+example : ¬ ∀ θ : Tafel, OffenGenau θ du → spiegel θ ≠ θ := by
+  simp only [tafel_eq_iff, ne_eq]; decide
+
 /-! ## Wachen — gemessene Axiomprofile, verbatim eingefroren (Stand des Baus 09.12.2026) -/
 
 /-- info: 'Reformulation.Proemial.RandtafelSprung.fin4_cases' depends on axioms: [propext] -/
@@ -787,5 +866,37 @@ theorem erreichbar_ohne_widerstand :
 
 /-- info: 'Reformulation.Proemial.RandtafelSprung.erreichbar_ohne_widerstand' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms erreichbar_ohne_widerstand
+
+/-! ### Wachen zu Teil C (gemessen am 13.12.2026, nach grünem Bau) -/
+
+/-- info: 'Reformulation.Proemial.RandtafelSprung.spiegel_involutiv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms spiegel_involutiv
+
+/-- info: 'Reformulation.Proemial.RandtafelSprung.haltungen_getauscht' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms haltungen_getauscht
+
+/-- info: 'Reformulation.Proemial.RandtafelSprung.spiegelfest_nur_am_du' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms spiegelfest_nur_am_du
+
+/-- info: 'Reformulation.Proemial.RandtafelSprung.eintritt_unabhaengig' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms eintritt_unabhaengig
+
+/-- info: 'Reformulation.Proemial.RandtafelSprung.spiegelfest_gdw_eintritt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms spiegelfest_gdw_eintritt
+
+/-- info: 'Reformulation.Proemial.RandtafelSprung.eintritt_spiegelfest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms eintritt_spiegelfest
+
+/-- info: 'Reformulation.Proemial.RandtafelSprung.erreichbare_nicht_spiegelfest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms erreichbare_nicht_spiegelfest
+
+/-- info: 'Reformulation.Proemial.RandtafelSprung.erreichbarV1_nicht_spiegelfest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms erreichbarV1_nicht_spiegelfest
+
+/-- info: 'Reformulation.Proemial.RandtafelSprung.spiegelfest_eigentlich' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms spiegelfest_eigentlich
+
+/-- info: 'Reformulation.Proemial.RandtafelSprung.spiegel4_tauscht_hebungen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms spiegel4_tauscht_hebungen
 
 end Reformulation.Proemial.RandtafelSprung
