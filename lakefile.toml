@@ -103,6 +103,7 @@ roots = [
   "Reformulation.Proemial.RandtafelCarrierBruecke",
   "Reformulation.Proemial.RandtafelAblauf",
   "Reformulation.Proemial.RandtafelSprung",
+  "Reformulation.Proemial.RandtafelStationen",
   "Reformulation.Diagnostics.HeteroreferenzProbe",
 ]
 
